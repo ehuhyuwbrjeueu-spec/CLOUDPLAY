@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101426">
+  <meta name="description" content="CloudPlay - your browser gaming hub">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <title>CloudPlay</title>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="logo">☁</span> Cloud<span>Play</span></a>
+    <div class="status"><i></i> ONLINE</div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">YOUR GAMES. ONE PLACE.</p>
+        <h1>Play more.<br><span>Wait less.</span></h1>
+        <p class="sub">A simple gaming hub that works in your browser on Android, tablet and desktop.</p>
+        <button class="primary" id="playFeatured">▶ Play featured game</button>
+      </div>
+      <div class="hero-art" aria-hidden="true"><div class="orb">☁</div><div class="orbit orbit1"></div><div class="orbit orbit2"></div><span class="spark s1">✦</span><span class="spark s2">✧</span></div>
+    </section>
+    <section class="section-head"><div><p class="eyebrow">GAME LIBRARY</p><h2>Choose your game</h2></div><span class="count">2 GAMES</span></section>
+    <section class="games">
+      <article class="game-card featured">
+        <div class="game-art runner-art"><span class="art-icon">🏃</span><span class="tag">ARCADE</span></div>
+        <div class="game-info"><div><h3>Neon Runner</h3><p>Dodge obstacles and beat your best score.</p></div><button class="play-btn" data-game="runner">PLAY</button></div>
+      </article>
+      <article class="game-card">
+        <div class="game-art tap-art"><span class="art-icon">⚡</span><span class="tag">CASUAL</span></div>
+        <div class="game-info"><div><h3>Lightning Tap</h3><p>Tap the targets before time runs out.</p></div><button class="play-btn" data-game="tap">PLAY</button></div>
+      </article>
+    </section>
+    <section class="notice"><span>☁</span><div><b>Cloud streaming ready to expand</b><p>These starter games run in your browser. Connect a GPU streaming server later for remote PC games.</p></div></section>
+  </main>
+  <footer>CloudPlay <span>•</span> Starter edition</footer>
+
+  <div class="modal" id="gameModal" aria-hidden="true">
+    <div class="game-window">
+      <div class="game-toolbar"><div><b id="gameTitle">Game</b><small id="gameHint">Have fun!</small></div><button id="closeGame" class="close" aria-label="Close game">✕</button></div>
+      <div id="runnerPanel" class="game-panel hidden">
+        <div class="scoreline">SCORE <b id="score">0</b> <span>BEST <b id="best">0</b></span></div>
+        <canvas id="runnerCanvas" width="720" height="360"></canvas>
+        <div class="game-controls"><button id="jumpBtn">JUMP</button><span>Tap JUMP or press Space</span></div>
+      </div>
+      <div id="tapPanel" class="game-panel hidden">
+        <div class="scoreline">SCORE <b id="tapScore">0</b><span>TIME <b id="timeLeft">20</b>s</span></div>
+        <div id="tapArena"><button id="target">✦</button><div id="tapMessage">Press START to play</div></div>
+        <button id="startTap" class="primary">START GAME</button>
+      </div>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
